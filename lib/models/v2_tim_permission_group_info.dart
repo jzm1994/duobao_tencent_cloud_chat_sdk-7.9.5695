@@ -1,0 +1,37 @@
+class V2TimPermissionGroupInfo {
+  String groupID;
+  String permissionGroupID;
+  String permissionGroupName;
+  String customData;
+  int groupPermission;
+  int memberCount;
+  V2TimPermissionGroupInfo({
+    required this.customData,
+    required this.groupID,
+    required this.groupPermission,
+    required this.memberCount,
+    required this.permissionGroupID,
+    required this.permissionGroupName,
+  });
+  Map<String, dynamic> toJson() {
+    return Map<String, dynamic>.from({
+      'groupID': groupID,
+      'permissionGroupID': permissionGroupID,
+      'permissionGroupName': permissionGroupName,
+      'customData': customData,
+      'groupPermission': groupPermission,
+      'memberCount': memberCount,
+    });
+  }
+
+  static V2TimPermissionGroupInfo fromJson(Map<String, dynamic> json) {
+    return V2TimPermissionGroupInfo(
+      groupID: json['groupID'] ?? "",
+      permissionGroupID: json['permissionGroupID'] ?? "",
+      permissionGroupName: json['permissionGroupName'] ?? "",
+      customData: json['customData'] ?? "",
+      groupPermission: json['groupPermission'] ?? 0,
+      memberCount: json['memberCount'] ?? 0,
+    );
+  }
+}
